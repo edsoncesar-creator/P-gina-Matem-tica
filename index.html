@@ -1,0 +1,144 @@
+<!-- ...existing code... -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SiteMatematica</title>
+    <style>
+        :root{--bg:#f6f8fb;--card:#fff;--accent:#2b7aee;--muted:#666}
+        body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;padding:0;margin:0;background:var(--bg);color:#111}
+        header{background:var(--card);border-bottom:1px solid #e6e9ef;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+        header h1{margin:0;font-size:1.1rem;color:var(--accent)}
+        nav a{margin-left:12px;color:var(--muted);text-decoration:none;font-size:.95rem}
+        .container{max-width:980px;margin:28px auto;padding:0 18px}
+        .hero{background:linear-gradient(90deg,#eef6ff,transparent);padding:28px;border-radius:8px;margin-bottom:16px}
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+        .card{background:var(--card);padding:16px;border-radius:8px;box-shadow:0 1px 3px rgba(16,24,40,.04)}
+        h2{margin:0 0 8px 0}
+        p{margin:0 0 10px 0;color:var(--muted)}
+        button, input, select{font:inherit}
+        .small{font-size:.9rem;color:var(--muted)}
+        footer{padding:18px;text-align:center;color:var(--muted);font-size:.9rem;margin-top:22px}
+        .controls{display:flex;gap:8px;align-items:center;margin-top:8px}
+        input[type="number"]{width:100%;padding:8px;border:1px solid #e3e6ee;border-radius:6px}
+        .result{margin-top:10px;font-weight:600}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>SiteMatematica</h1>
+        <nav>
+            <a href="#home">Início</a>
+            <a href="#lessons">Aulas</a>
+            <a href="#practice">Prática</a>
+            <a href="#tools">Ferramentas</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="home" class="hero card">
+            <h2>Bem-vindo ao SiteMatematica</h2>
+            <p>Exercícios, aulas rápidas e ferramentas interativas para aprender matemática de forma prática.</p>
+        </section>
+
+        <section id="lessons" class="card">
+            <h2>Aulas rápidas</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Álgebra</h3>
+                    <p class="small">Equações, inequações e manipulação de expressões.</p>
+                    <a href="algebra.html">Ver mais →</a>
+                </div>
+                <div class="card">
+                    <h3>Cálculo</h3>
+                    <p class="small">Derivadas, integrais e aplicações.</p>
+                    <a href="#">Ver mais →</a>
+                </div>
+                <div class="card">
+                    <h3>Geometria</h3>
+                    <p class="small">Figuras, áreas e trigonometria.</p>
+                    <a href="#">Ver mais →</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="practice" class="card" style="margin-top:16px">
+            <h2>Prática rápida</h2>
+            <div>
+                <div id="quiz" style="margin-bottom:10px">
+                    <div id="question" class="small">Carregando pergunta...</div>
+                    <div class="controls">
+                        <input id="answer" type="number" placeholder="Sua resposta">
+                        <button onclick="checkAnswer()">Verificar</button>
+                        <button onclick="nextQuestion()">Próxima</button>
+                    </div>
+                    <div id="feedback" class="result"></div>
+                </div>
+                <hr>
+                <div id="tools" style="margin-top:12px">
+                    <h3>Calculadora simples</h3>
+                    <div style="display:flex;gap:8px;align-items:center">
+                        <input id="a" type="number" placeholder="a">
+                        <select id="op">
+                            <option value="+">+</option>
+                            <option value="-">−</option>
+                            <option value="*">×</option>
+                            <option value="/">÷</option>
+                            <option value="^">potência</option>
+                        </select>
+                        <input id="b" type="number" placeholder="b">
+                        <button onclick="calculate()">Calcular</button>
+                    </div>
+                    <div id="calcResult" class="result"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © SiteMatematica — Aprenda com exemplos e pratique todos os dias.
+    </footer>
+
+    <script>
+        const questions = [
+            {q: 'Resolva: 2x + 3 = 11. Qual x?', a: 4},
+            {q: 'Qual é a derivada de f(x)=x² em x=3?', a: 6},
+            {q: 'Área de um círculo de raio 2 (use π≈3.14)', a: 12.56}
+        ];
+        let idx = 0;
+        function renderQuestion(){
+            const q = questions[idx];
+            document.getElementById('question').textContent = q.q;
+            document.getElementById('answer').value = '';
+            document.getElementById('feedback').textContent = '';
+        }
+        function checkAnswer(){
+            const user = parseFloat(document.getElementById('answer').value);
+            const correct = questions[idx].a;
+            const ok = Math.abs(user - correct) < 1e-2;
+            document.getElementById('feedback').textContent = ok ? '✅ Correto!' : '❌ Errado. Resposta: ' + correct;
+        }
+        function nextQuestion(){
+            idx = (idx + 1) % questions.length;
+            renderQuestion();
+        }
+        function calculate(){
+            const a = parseFloat(document.getElementById('a').value) || 0;
+            const b = parseFloat(document.getElementById('b').value) || 0;
+            const op = document.getElementById('op').value;
+            let res = '';
+            switch(op){
+                case '+': res = a + b; break;
+                case '-': res = a - b; break;
+                case '*': res = a * b; break;
+                case '/': res = b === 0 ? 'Erro: divisão por zero' : a / b; break;
+                case '^': res = Math.pow(a,b); break;
+            }
+            document.getElementById('calcResult').textContent = 'Resultado: ' + res;
+        }
+        // inicializa
+        renderQuestion();
+    </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!-- ...existing code... -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Álgebra — SiteMatematica</title>
+    <style>
+        :root{--bg:#f6f8fb;--card:#fff;--accent:#2b7aee;--muted:#666}
+        body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;padding:0;margin:0;background:var(--bg);color:#111}
+        header{background:var(--card);border-bottom:1px solid #e6e9ef;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+        header h1{margin:0;font-size:1.1rem;color:var(--accent)}
+        nav a{margin-left:12px;color:var(--muted);text-decoration:none;font-size:.95rem}
+        .container{max-width:980px;margin:28px auto;padding:0 18px}
+        .card{background:var(--card);padding:16px;border-radius:8px;box-shadow:0 1px 3px rgba(16,24,40,.04);margin-bottom:16px}
+        h2{margin:0 0 8px 0}
+        p{margin:0 0 10px 0;color:var(--muted)}
+        .small{font-size:.95rem;color:var(--muted)}
+        label{display:block;margin:8px 0 4px;font-weight:600}
+        input, button, select{font:inherit;padding:8px;border:1px solid #e3e6ee;border-radius:6px}
+        .row{display:flex;gap:8px;align-items:center}
+        .result{margin-top:10px;font-weight:600}
+        footer{padding:18px;text-align:center;color:var(--muted);font-size:.9rem;margin-top:22px}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>SiteMatematica</h1>
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="algebra.html">Álgebra</a>
+            <a href="calculus.html">Cálculo</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Álgebra — conceitos básicos</h2>
+            <p class="small">Álgebra trata de símbolos e regras para manipular expressões. Aqui temos exemplos práticos e ferramentas para resolver equações lineares e quadráticas.</p>
+        </section>
+
+        <section class="card">
+            <h2>Exemplos rápidos</h2>
+            <p><strong>Equação linear:</strong> 2x + 3 = 11 → x = 4</p>
+            <p><strong>Equação quadrática:</strong> x² − 5x + 6 = 0 → (x−2)(x−3) ⇒ x = 2, 3</p>
+        </section>
+
+        <section class="card">
+            <h2>Resolva uma equação linear (ax + b = 0)</h2>
+            <label for="la">a</label>
+            <input id="la" type="number" value="1">
+            <label for="lb">b</label>
+            <input id="lb" type="number" value="0">
+            <div style="margin-top:8px">
+                <button onclick="solveLinear()">Resolver linear</button>
+            </div>
+            <div id="linResult" class="result"></div>
+        </section>
+
+        <section class="card">
+            <h2>Resolva uma equação quadrática (ax² + bx + c = 0)</h2>
+            <div class="row">
+                <div style="flex:1">
+                    <label for="qa">a</label>
+                    <input id="qa" type="number" value="1">
+                </div>
+                <div style="flex:1">
+                    <label for="qb">b</label>
+                    <input id="qb" type="number" value="-5">
+                </div>
+                <div style="flex:1">
+                    <label for="qc">c</label>
+                    <input id="qc" type="number" value="6">
+                </div>
+            </div>
+            <div style="margin-top:8px">
+                <button onclick="solveQuadratic()">Resolver quadrática</button>
+            </div>
+            <div id="quadResult" class="result"></div>
+        </section>
+
+        <section class="card">
+            <h2>Exercício rápido</h2>
+            <p class="small">Resolva: 3x − 7 = 11</p>
+            <div class="row" style="margin-top:8px">
+                <input id="exAnswer" placeholder="Sua resposta">
+                <button onclick="checkExercise()">Checar</button>
+            </div>
+            <div id="exFeedback" class="result"></div>
+        </section>
+    </main>
+
+    <footer>
+        © SiteMatematica — Álgebra
+    </footer>
+
+    <script>
+        function solveLinear(){
+            const a = parseFloat(document.getElementById('la').value);
+            const b = parseFloat(document.getElementById('lb').value);
+            const out = document.getElementById('linResult');
+            if (!a) { out.textContent = 'Sem solução ou infinitas soluções (a = 0).'; return; }
+            const x = -b / a;
+            out.textContent = 'x = ' + (Math.round(x*10000)/10000);
+        }
+
+        function solveQuadratic(){
+            const a = parseFloat(document.getElementById('qa').value);
+            const b = parseFloat(document.getElementById('qb').value);
+            const c = parseFloat(document.getElementById('qc').value);
+            const out = document.getElementById('quadResult');
+            if (a === 0) { out.textContent = 'Não é quadrática (a = 0). Use a equação linear.'; return; }
+            const d = b*b - 4*a*c;
+            if (d < 0) { out.textContent = 'Sem raízes reais.'; return; }
+            const r1 = (-b + Math.sqrt(d)) / (2*a);
+            const r2 = (-b - Math.sqrt(d)) / (2*a);
+            out.textContent = d === 0 ? 'Raiz única: x = ' + (+r1.toFixed(6)) : 'x₁ = ' + (+r1.toFixed(6)) + ', x₂ = ' + (+r2.toFixed(6));
+        }
+
+        function checkExercise(){
+            const ans = parseFloat(document.getElementById('exAnswer').value);
+            const out = document.getElementById('exFeedback');
+            const correct = 6; // 3x - 7 = 11 -> 3x = 18 -> x = 6
+            out.textContent = Math.abs(ans - correct) < 1e-6 ? '✅ Correto!' : '❌ Errado. Resposta: ' + correct;
+        }
+    </script>
+</body>
+</html>
+<!-- ...existing code... -->
